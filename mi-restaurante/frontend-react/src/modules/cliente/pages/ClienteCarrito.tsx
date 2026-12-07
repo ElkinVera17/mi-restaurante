@@ -36,6 +36,8 @@ export default function ClienteCarrito() {
       const info = await solicitar({ metodo: 'POST', ruta: '/api/pedidos', datos: payload })
 
       if (info.estado === 201) {
+        const creado = JSON.parse(info.texto) as { pedido: { id: number } }
+        localStorage.setItem('brisa-ultimo-pedido', String(creado.pedido.id))
         alert('¡Pedido confirmado! La cocina lo está preparando.')
         vaciar()
         navigate('/cliente')

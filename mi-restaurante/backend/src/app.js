@@ -3,6 +3,7 @@ const path = require('node:path');
 const menuRoutes = require('./routes/menu.routes');
 const pedidoRoutes = require('./routes/pedido.routes');
 const authRoutes = require('./routes/auth.routes');
+const mesaRoutes = require('./routes/mesa.routes');
 
 const app = express();
 app.use(express.json());
@@ -10,6 +11,7 @@ app.use(express.static(path.join(__dirname, '../../frontend')));
 
 app.use('/api/menu', menuRoutes);
 app.use('/api/pedidos', pedidoRoutes);
+app.use('/api/mesas', mesaRoutes);
 app.use('/api/auth', authRoutes);
 
 // 404 para rutas de API

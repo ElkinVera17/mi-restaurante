@@ -6,6 +6,8 @@ import ClienteCarrito from './modules/cliente/pages/ClienteCarrito'
 import ClienteMenu from './modules/cliente/pages/ClienteMenu'
 import CocinaDashboard from './modules/cocina/pages/CocinaDashboard'
 import MeseroView from './modules/mesero'
+import MeseroLayout from './components/mesero/MeseroLayout'
+import MeseroMesas from './pages/mesero/MeseroMesas'
 import LoginView, { type UsuarioSesion } from './modules/login/LoginView'
 
 const STORAGE_KEY = 'brisa-usuario'
@@ -26,6 +28,7 @@ function AppRoutes() {
   const [usuario, setUsuario] = useState<UsuarioSesion | null>(cargarUsuario)
   const login = location.pathname === '/' || location.pathname === '/login'
   const cocina = location.pathname.startsWith('/cocina')
+  const mesero = location.pathname.startsWith('/mesero')
 
   function ingresar(sesion: UsuarioSesion) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(sesion))
@@ -39,13 +42,16 @@ function AppRoutes() {
 
   return (
     <>
-      {!login && !cocina && <Navbar />}
+      {!login && !cocina && !mesero && <Navbar />}
       <Routes>
         <Route path="/" element={<LoginView onEnter={ingresar} />} />
         <Route path="/login" element={<LoginView onEnter={ingresar} />} />
         <Route path="/cliente" element={usuario ? <ClienteMenu /> : <Navigate to="/login" replace />} />
         <Route path="/cliente/carrito" element={usuario ? <ClienteCarrito /> : <Navigate to="/login" replace />} />
-        <Route path="/mesero" element={usuario?.rol === 'mesero' ? <MeseroView /> : <Navigate to="/login" replace />} />
+        <Route path="/mesero" element={usuario?.rol === 'mesero' ? <MeseroLayout onLogout={cerrarSesion} /> : <Navigate to="/login" replace />}>
+          <Route index element={<MeseroView />} />
+          <Route path="mesas" element={<MeseroMesas />} />
+        </Route>
         <Route path="/cocina" element={usuario?.rol === 'cocina' ? <CocinaDashboard usuario={usuario} onLogout={cerrarSesion} /> : <Navigate to="/login" replace />} />
         <Route path="/gerente" element={<Navigate to="/login" replace />} />
         <Route path="*" element={<Navigate to="/login" replace />} />

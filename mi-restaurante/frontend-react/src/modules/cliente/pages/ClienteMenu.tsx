@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { solicitar } from '../../../api/httpClient'
 import { useCart } from '../../../context/CartContext'
-import type { MenuRespuesta, Plato } from '../../../types'
+import type { MenuRespuesta, Pedido, Plato } from '../../../types'
 import { formatearMoneda } from '../../../utils/moneda'
 
 export default function ClienteMenu() {
@@ -11,6 +11,7 @@ export default function ClienteMenu() {
   const [error, setError] = useState<string | null>(null)
   const [busqueda, setBusqueda] = useState('')
   const [categoria, setCategoria] = useState('Todos')
+  const [ultimoPedido, setUltimoPedido] = useState<Pedido | null>(null)
   const seccionMenu = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -37,6 +38,23 @@ export default function ClienteMenu() {
     return () => {
       cancelado = true
     }
+  }, [])
+
+  useEffect(() => {
+    const idPedido = localStorage.getItem('brisa-ultimo-pedido')
+    if (!idPedido) return
+    let cancelado = false
+    const cargarEstado = async () => {
+      try {
+        const respuesta = await solicitar({ metodo: 'GET', ruta: '/api/pedidos?incluirFinalizados=true' })
+        if (cancelado || respuesta.estado < 200 || respuesta.estado >= 300) return
+        const datos = JSON.parse(respuesta.texto) as { pedidos: Pedido[] }
+        setUltimoPedido(datos.pedidos.find(pedido => String(pedido.id) === idPedido) ?? null)
+      } catch { /* Se conserva el último estado conocido si la conexión falla. */ }
+    }
+    void cargarEstado()
+    const timer = window.setInterval(() => { void cargarEstado() }, 5000)
+    return () => { cancelado = true; window.clearInterval(timer) }
   }, [])
 
   const categorias = useMemo(() => ['Todos', ...new Set(platos.map(p => p.categoria))], [platos])
@@ -84,6 +102,8 @@ export default function ClienteMenu() {
           </div>
         </div>
       </header>
+
+      {ultimoPedido && <section className="container mb-4" aria-live="polite"><div className="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 mb-0"><span><strong>Pedido #BT-{String(ultimoPedido.id).slice(-4).padStart(4, '0')}</strong> · Estado actual: <strong>{ultimoPedido.estado}</strong></span><small>Esta información se actualiza automáticamente.</small></div></section>}
 
       {/* Menú */}
       <main className="container pb-5" ref={seccionMenu}>

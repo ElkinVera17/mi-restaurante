@@ -15,6 +15,10 @@ class PedidoRepository {
     return this.pedidos.filter(pedido => pedido.estado !== 'Entregado');
   }
 
+  listarTodos() {
+    return [...this.pedidos];
+  }
+
   buscarPorId(id) {
     return this.pedidos.find(pedido => String(pedido.id) === String(id));
   }
