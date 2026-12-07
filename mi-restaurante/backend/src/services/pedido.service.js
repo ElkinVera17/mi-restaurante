@@ -1,5 +1,7 @@
 const menuRepo = require('../data/menu.repository');
 const pedidoRepo = require('../data/pedido.repository');
+const mesaService = require('./mesa.service');
+const FLUJO_ESTADOS = ['Pendiente', 'En preparación', 'Listo', 'Entregado'];
 
 function calcularTotal(items) {
   let subtotal = 0;
@@ -20,7 +22,7 @@ function procesarPedido(datos) {
   if (!Array.isArray(items) || items.length === 0) throw new Error('El carrito esta vacio.');
   if (!['mesa', 'llevar'].includes(modalidad)) throw new Error('La modalidad del pedido no es valida.');
   const resumen = calcularTotal(items);
-  return pedidoRepo.crear({
+  const pedido = pedidoRepo.crear({
     id: Date.now(),
     mesa: modalidad === 'mesa' ? mesa : null,
     modalidad,
@@ -28,9 +30,24 @@ function procesarPedido(datos) {
     estado: 'Pendiente',
     fecha: new Date().toISOString(),
   });
+  if (pedido.mesa) mesaService.marcarOcupada(pedido.mesa);
+  return pedido;
 }
 
 function listarActivos() { return pedidoRepo.listarActivos(); }
-function actualizarEstado(id, estado) { return pedidoRepo.actualizarEstado(id, estado); }
+function listarTodos() { return pedidoRepo.listarTodos(); }
+function avanzarEstado(id, estado) {
+  const pedidoActual = pedidoRepo.buscarPorId(id);
+  if (!pedidoActual) return { status: 404, error: 'No existe un pedido con ese ID.' };
+  const posicion = FLUJO_ESTADOS.indexOf(pedidoActual.estado);
+  if (posicion < 0 || FLUJO_ESTADOS[posicion + 1] !== estado) {
+    return { status: 400, error: 'El pedido solo puede avanzar a la siguiente fase permitida.' };
+  }
+  const pedido = pedidoRepo.actualizarEstado(id, estado);
+  if (estado === 'Entregado' && pedido.mesa && !pedidoRepo.listarActivos().some(otro => otro.mesa === pedido.mesa)) {
+    mesaService.marcarLibre(pedido.mesa);
+  }
+  return { pedido };
+}
 
-module.exports = { procesarPedido, listarActivos, actualizarEstado };
+module.exports = { procesarPedido, listarActivos, listarTodos, avanzarEstado };

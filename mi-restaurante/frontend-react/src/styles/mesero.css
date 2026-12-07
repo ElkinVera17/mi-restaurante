@@ -1,0 +1,98 @@
+.mesero-shell { --mesero-navy: #0b3a5c; --mesero-teal: #00ac9b; --mesero-orange: #ff5e3a; min-height: 100vh; display: flex; background: #f4f7f6; color: #0c3150; }
+.mesero-sidebar { position: fixed; z-index: 1050; inset: 0 auto 0 0; width: 276px; display: flex; flex-direction: column; padding: 28px 19px 15px; background: var(--mesero-navy); color: #fff; transition: transform .2s ease; }
+.mesero-brand { display: flex; align-items: center; gap: 12px; padding: 0 9px 58px; }
+.mesero-logo { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--mesero-navy); font-size: 24px; font-weight: 800; transform: rotate(-7deg); }
+.mesero-brand strong, .mesero-brand small { display: block; }
+.mesero-brand strong { font-size: 17px; }
+.mesero-brand small { margin-top: 2px; color: #00b6a4; font-size: 9px; letter-spacing: 2px; }
+.mesero-nav-caption { padding: 0 13px 12px; color: #86a5bb; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+.mesero-nav { display: grid; gap: 5px; }
+.mesero-nav-link { min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-radius: 9px; color: #c6d8e5; font-size: 16px; text-decoration: none; }
+.mesero-nav-link:hover, .mesero-nav-link.active { background: #285477; color: #fff; }
+.mesero-nav-link i { font-size: 18px; }
+.mesero-nav-link span { flex: 1; }
+.mesero-nav-link b { min-width: 21px; padding: 2px 6px; border-radius: 20px; background: var(--mesero-orange); color: #fff; font-size: 11px; text-align: center; }
+.mesero-sidebar-bottom { margin-top: auto; }
+.mesero-logout { width: 100%; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 13px 16px; border: 1px solid #426987; border-radius: 9px; background: #ffffff0d; color: #fff; text-align: left; }
+.mesero-profile { display: flex; align-items: center; gap: 11px; padding: 17px 5px 0; border-top: 1px solid #28506d; }
+.mesero-avatar { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%; background: #00aa98; font-size: 12px; font-weight: 700; }
+.mesero-profile strong, .mesero-profile small { display: block; }
+.mesero-profile strong { font-size: 12px; }
+.mesero-profile small { margin-top: 3px; color: #9eb4c4; font-size: 10px; }
+.mesero-workspace { min-width: 0; width: calc(100% - 276px); min-height: 100vh; margin-left: 276px; transition: margin .2s ease, width .2s ease; }
+.mesero-topbar { height: 89px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 36px; border-bottom: 1px solid #dfe7e6; background: #fff; }
+.mesero-topbar strong, .mesero-topbar small { display: block; }
+.mesero-topbar strong { color: #102e48; font-size: 18px; }
+.mesero-topbar small { margin-top: 4px; color: #6d8192; font-size: 11px; }
+.mesero-top-actions { display: flex; align-items: center; gap: 16px; }
+.mesero-open-pill { padding: 8px 14px; border-radius: 22px; background: #e4f8f4; color: #008b7d; font-size: 11px; font-weight: 700; }
+.mesero-toggle { width: 41px; height: 41px; display: grid; place-items: center; border: 1px solid #dce5e5; border-radius: 9px; background: #fff; color: #142f48; font-size: 18px; }
+.mesero-content { padding: 43px 36px 60px; }
+.mesero-page-heading { margin-bottom: 31px; }
+.mesero-page-heading > span { color: var(--mesero-teal); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+.mesero-page-heading h1 { margin: 12px 0 7px; color: #0b3a5c; font-size: clamp(28px, 2.5vw, 34px); font-weight: 800; letter-spacing: -.6px; }
+.mesero-page-heading p { margin: 0; color: #71879a; font-size: 15px; }
+.mesero-filters { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 21px; }
+.mesero-search { width: min(350px, 100%); height: 54px; display: flex; align-items: center; gap: 13px; padding: 0 17px; border: 1px solid #dce5e4; border-radius: 11px; background: #fff; color: #718398; }
+.mesero-search input { width: 100%; border: 0; outline: 0; color: #16334d; }
+.mesero-search input::placeholder { color: #879bad; }
+.mesero-selects { display: flex; gap: 10px; }
+.mesero-selects .form-select { width: auto; min-width: 145px; height: 54px; border-color: #dce5e4; border-radius: 10px; color: #647a8f; }
+.mesero-orders-panel, .mesero-tables-panel { overflow: hidden; border: 1px solid #dfe7e6; border-radius: 14px; background: #fff; }
+.mesero-highlight { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 28px 28px 20px; padding: 19px 18px; border: 1px solid #a8e8df; border-radius: 12px; background: #f0fbf9; }
+.mesero-highlight strong { color: #0b3a5c; font-size: 18px; }
+.mesero-highlight p { margin: 5px 0; color: #5d7487; font-size: 12px; }
+.mesero-highlight small { color: #00a28f; font-size: 11px; font-weight: 700; }
+.mesero-next-button { min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--mesero-orange); color: #fff; font-weight: 700; box-shadow: 0 5px 12px #ff5e3a30; }
+.mesero-next-button:disabled { opacity: .65; }
+.mesero-empty-highlight { margin: 28px 28px 20px; padding: 22px; border: 1px solid #a8e8df; border-radius: 12px; background: #f0fbf9; color: #698093; }
+.mesero-orders-table, .mesero-dining-table { color: #102f4b; }
+.mesero-orders-table thead th, .mesero-dining-table thead th { height: 46px; border-color: #dfe7e6; background: #f5f8f7; color: #6d8394; font-size: 10px; font-weight: 500; }
+.mesero-orders-table th, .mesero-orders-table td { padding: 13px 9px; }
+.mesero-orders-table th:first-child, .mesero-orders-table td:first-child { padding-left: 36px; }
+.mesero-orders-table tbody tr { cursor: pointer; }
+.mesero-orders-table tbody tr:hover, .mesero-orders-table tbody tr.selected { background: #fbfdfd; }
+.mesero-orders-table tbody td { border-color: #e0e8e7; font-size: 12px; }
+.mesero-status { display: inline-block; padding: 6px 11px; border-radius: 18px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.status-pending { background: #fff6d9; color: #946c05; }
+.status-preparing { background: #fff0eb; color: #c04e2e; }
+.status-ready { background: #e3f7f2; color: #008b7b; }
+.status-done { background: #edf0f2; color: #617487; }
+.mesero-state { padding: 36px; color: #728798; text-align: center; }
+.mesero-table-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.summary-card { min-height: 59px; display: flex; align-items: center; gap: 12px; padding: 0 18px; border: 1px solid #dfe7e6; border-radius: 11px; background: #fff; color: #71869a; font-size: 13px; }
+.summary-card strong { color: #123855; }
+.mesa-dot { width: 11px; height: 11px; display: inline-block; flex: 0 0 auto; border-radius: 50%; }
+.dot-libre { background: #00ad9a; }
+.dot-reservada { background: #ffc247; }
+.dot-ocupada { background: #ff663c; }
+.mesero-dining-table th, .mesero-dining-table td { padding: 15px 24px; }
+.mesero-dining-table tbody td { border-color: #dfe7e6; font-size: 13px; }
+.mesero-dining-table tbody td:first-child { width: 21%; }
+.mesero-dining-table tbody td:nth-child(2) { width: 17%; }
+.mesero-dining-table tbody td:nth-child(3) { width: 21%; }
+.mesero-dining-table td:first-child i { color: #0b3a5c; }
+.mesa-state-label { display: flex; align-items: flex-start; gap: 9px; }
+.mesa-state-label strong, .mesa-state-label small { display: block; }
+.mesa-state-label small { margin-top: 3px; color: #71869a; font-size: 10px; }
+.mesa-actions { display: flex; gap: 6px; }
+.mesa-actions .btn { padding: 8px 12px; border: 1px solid #dce5e5; border-radius: 8px; background: #fff; color: #61778a; font-size: 11px; }
+.mesa-actions .btn.active { border-color: var(--mesero-navy); background: var(--mesero-navy); color: #fff; font-weight: 700; }
+.mesero-modal-backdrop { position: fixed; z-index: 2000; inset: 0; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 22px; background: #102b3e99; }
+.mesero-modal-dialog { width: min(100%, 500px); max-width: 500px; margin: auto; }
+.mesero-modal-dialog .modal-content { max-height: calc(100dvh - 44px); overflow: auto; color: var(--bs-body-color); background: var(--bs-modal-bg, #fff); border-radius: 1rem; box-shadow: 0 22px 60px #071f3040; }
+.mesero-modal-dialog .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem; border-bottom: var(--bs-modal-header-border-width, 1px) solid var(--bs-modal-header-border-color, #dee2e6); }
+.mesero-modal-dialog .modal-title { margin: 0; color: var(--mesero-navy); font-size: 1.25rem; line-height: 1.2; }
+.mesero-modal-dialog .modal-header .btn-close { flex: 0 0 auto; margin: 0; padding: .5rem; }
+.mesero-modal-dialog .modal-body { padding: 1rem; color: var(--bs-body-color); }
+.mesero-modal-dialog .form-label { display: inline-block; margin-bottom: .5rem; color: var(--bs-body-color); font-size: 1rem; font-weight: 600; }
+.mesero-modal-dialog .modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; padding: .75rem 1rem; border-top: var(--bs-modal-footer-border-width, 1px) solid var(--bs-modal-footer-border-color, #dee2e6); }
+.mesero-modal-dialog .modal-footer .btn { padding: .375rem .75rem; }
+.mesero-modal-dialog .mesero-reservation-submit { border-color: var(--mesero-navy); background: var(--mesero-navy); }
+.mesero-modal-dialog .mesero-reservation-submit:hover, .mesero-modal-dialog .mesero-reservation-submit:focus { border-color: #082e4a; background: #082e4a; }
+.mesero-shell-collapsed .mesero-sidebar { transform: translateX(-100%); }
+.mesero-shell-collapsed .mesero-workspace { width: 100%; margin-left: 0; }
+.mesero-mobile-scrim { display: none; }
+@media (max-width: 1100px) { .mesero-content { padding-right: 24px; padding-left: 24px; } .mesero-selects .form-select { min-width: 125px; } .mesero-dining-table th, .mesero-dining-table td { padding-right: 14px; padding-left: 14px; } }
+@media (max-width: 800px) { .mesero-sidebar { z-index: 1200; box-shadow: 12px 0 35px #071f3030; } .mesero-mobile-scrim { position: fixed; z-index: 1100; inset: 0; display: block; border: 0; background: #0c263d66; } .mesero-shell-collapsed .mesero-mobile-scrim { display: none; } .mesero-workspace { width: 100%; margin-left: 0; } .mesero-filters { align-items: stretch; flex-direction: column; } .mesero-search { width: 100%; } .mesero-selects { flex-wrap: wrap; } .mesero-selects .form-select { flex: 1 1 130px; } .mesero-table-summary { gap: 9px; } .summary-card { gap: 7px; padding: 0 10px; font-size: 11px; } }
+@media (max-width: 560px) { .mesero-topbar { height: 72px; padding: 0 16px; } .mesero-content { padding: 30px 14px 40px; } .mesero-page-heading { margin-bottom: 24px; } .mesero-page-heading p { font-size: 13px; } .mesero-open-pill { padding: 7px 10px; } .mesero-top-actions { gap: 9px; } .mesero-highlight { align-items: stretch; flex-direction: column; margin: 14px; padding: 15px; } .mesero-next-button { justify-content: center; min-height: 48px; } .mesero-orders-table th, .mesero-orders-table td { padding: 12px 8px; } .mesero-orders-table th:first-child, .mesero-orders-table td:first-child { padding-left: 14px; } .mesero-orders-table tbody td { font-size: 11px; } .mesero-status { padding: 5px 7px; font-size: 9px; } .mesero-table-summary { grid-template-columns: 1fr; } .summary-card { min-height: 48px; font-size: 13px; } .mesero-dining-table { min-width: 650px; } .mesero-modal-backdrop { align-items: center; padding: 12px; } .mesero-modal-dialog { width: 100%; max-width: 500px; } .mesero-modal-dialog .modal-content { max-height: calc(100dvh - 24px); } .mesero-modal-dialog .modal-header, .mesero-modal-dialog .modal-body { padding: 1rem; } .mesero-modal-dialog .modal-footer { padding: .75rem 1rem; } }

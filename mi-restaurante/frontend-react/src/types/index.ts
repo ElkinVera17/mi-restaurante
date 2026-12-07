@@ -17,6 +17,15 @@ export interface ItemCarrito extends Plato {
 }
 
 export type Modalidad = 'mesa' | 'llevar'
+export type EstadoPedido = 'Pendiente' | 'En preparación' | 'Listo' | 'Entregado'
+export type EstadoMesa = 'Libre' | 'Reservada' | 'Ocupada'
+
+export interface Mesa {
+  id: number
+  capacidad: number
+  estado: EstadoMesa
+  reserva: { fecha: string; hora: string } | null
+}
 
 // Respuesta cruda de la función solicitar
 export interface RespuestaHttp {
@@ -47,7 +56,7 @@ export interface Pedido {
   subtotal: number
   impuestos: number
   total: number
-  estado: string
+  estado: EstadoPedido
   fecha: string
 }
 

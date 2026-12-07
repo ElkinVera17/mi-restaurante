@@ -10,14 +10,15 @@ function crear(req, res) {
 }
 
 function listar(req, res) {
-  return res.json({ estado: 'ok', pedidos: servicio.listarActivos() });
+  const incluirFinalizados = req.query.incluirFinalizados === 'true';
+  return res.json({ estado: 'ok', pedidos: incluirFinalizados ? servicio.listarTodos() : servicio.listarActivos() });
 }
 
 function actualizarEstado(req, res) {
   const { estado } = req.body || {};
-  const permitidos = ['Pendiente', 'En preparaci\u00f3n', 'Listo', 'Entregado'];
-  if (!permitidos.includes(estado)) return res.status(400).json({ estado: 'error', mensaje: 'Estado de pedido invalido.' });
-  const pedido = servicio.actualizarEstado(req.params.id, estado);
+  const resultado = servicio.avanzarEstado(req.params.id, estado);
+  if (resultado.error) return res.status(resultado.status).json({ estado: 'error', mensaje: resultado.error });
+  const pedido = resultado.pedido;
   if (!pedido) return res.status(404).json({ estado: 'error', mensaje: 'No existe un pedido con ese ID.' });
   return res.json({ estado: 'ok', pedido });
 }
