@@ -1,0 +1,76 @@
+.gerente-content { padding-top: 43px; }
+.gerente-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.gerente-page-heading { margin: 0; }
+.gerente-page-heading h1 { margin-top: 12px; }
+.gerente-export-button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border: 1px solid #dce5e4; border-radius: 10px; background: #fff; color: #0b3a5c; font-weight: 700; white-space: nowrap; }
+.gerente-export-button:hover:not(:disabled) { border-color: #00ac9b; color: #087c72; }
+.gerente-export-button i { font-size: 18px; }
+.gerente-export-button:disabled { opacity: .55; }
+.gerente-error { margin: -12px 0 22px; }
+.gerente-metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.gerente-metric-card { min-height: 164px; display: flex; align-items: flex-start; gap: 17px; padding: 25px 24px; border: 1px solid #dfe7e6; border-radius: 14px; background: #fff; }
+.gerente-metric-icon { width: 53px; height: 53px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #e9f8f5; color: #00ac9b; font-size: 21px; }
+.gerente-metric-copy { min-width: 0; display: flex; flex-direction: column; padding-top: 7px; color: #6e8193; font-size: 13px; }
+.gerente-metric-value { margin-top: 7px; color: #0b3a5c; font-size: clamp(22px, 1.8vw, 29px); font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.gerente-metric-copy small { margin-top: 16px; color: #72879a; font-size: 10px; }
+.gerente-change-positive { color: #00a995; }
+.gerente-change-negative { color: #d74435; }
+.gerente-main-grid { margin-bottom: 22px; }
+.gerente-panel { height: 100%; overflow: hidden; border: 1px solid #dfe7e6; border-radius: 14px; background: #fff; }
+.gerente-chart-panel, .gerente-top-panel { padding: 29px 30px 24px; }
+.gerente-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.gerente-panel-heading h2 { margin: 0; color: #102e48; font-size: 18px; font-weight: 750; }
+.gerente-panel-heading p { margin: 8px 0 0; color: #71879a; font-size: 12px; }
+.gerente-chart-select { padding: 3px 16px 3px 5px; border: 0; outline-color: #00ac9b; background: transparent; color: #00a594; font-size: 12px; }
+.gerente-chart { height: 300px; display: grid; grid-template-columns: 31px minmax(0, 1fr); gap: 7px; margin-top: 23px; }
+.gerente-chart-y { display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 23px; color: #768a9b; font-size: 10px; }
+.gerente-chart-plot { position: relative; min-width: 0; margin-bottom: 23px; border-bottom: 1px solid #dfe7e6; }
+.gerente-chart-grid { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.gerente-chart-grid span { border-top: 1px solid #dfe7e6; }
+.gerente-chart-bars { position: absolute; inset: 0 0 -24px; display: flex; align-items: stretch; justify-content: space-around; gap: 7px; }
+.gerente-bar-column { min-width: 0; flex: 1; display: flex; align-items: center; flex-direction: column; justify-content: flex-end; }
+.gerente-bar { width: min(42px, 62%); min-height: 2px; border-radius: 6px 6px 0 0; background: #99cbc4; transition: filter .12s, height .2s; cursor: pointer; }
+.gerente-bar:hover { filter: brightness(.92); }
+.gerente-bar-high { background: #ff5e3a; }
+.gerente-bar-column small { height: 23px; padding-top: 7px; color: #71879a; font-size: 10px; }
+.gerente-panel-state { padding: 60px 12px; color: #728798; font-size: 13px; text-align: center; }
+.gerente-top-panel .gerente-panel-heading { padding-bottom: 12px; border-bottom: 1px solid #dfe7e6; }
+.gerente-text-link { color: #00a594; font-size: 12px; text-decoration: none; white-space: nowrap; }
+.gerente-text-link:hover { color: #087c72; text-decoration: underline; }
+.gerente-best-list { margin: 0; padding: 0; list-style: none; }
+.gerente-best-list li { min-height: 76px; display: flex; align-items: center; gap: 11px; border-bottom: 1px solid #dfe7e6; }
+.gerente-best-list li:last-child { border-bottom: 0; }
+.gerente-best-rank { width: 17px; flex: 0 0 auto; color: #778b9c; font-size: 12px; }
+.gerente-best-list img { width: 50px; height: 50px; flex: 0 0 auto; border-radius: 9px; object-fit: cover; }
+.gerente-best-copy { min-width: 0; flex: 1; }
+.gerente-best-copy strong, .gerente-best-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gerente-best-copy strong { color: #14354f; font-size: 12px; }
+.gerente-best-copy small { margin-top: 5px; color: #71879a; font-size: 10px; }
+.gerente-best-total { color: #0b3a5c; font-size: 12px; white-space: nowrap; }
+.gerente-recent-panel { height: auto; padding: 28px 30px 13px; }
+.gerente-recent-panel .gerente-panel-heading { margin-bottom: 24px; }
+.gerente-recent-table { min-width: 680px; color: #12334e; }
+.gerente-recent-table thead th { height: 46px; border-color: #dfe7e6; background: #f5f8f7; color: #6d8394; font-size: 10px; font-weight: 500; }
+.gerente-recent-table th, .gerente-recent-table td { padding: 13px 10px; }
+.gerente-recent-table tbody td { height: 63px; border-color: #dfe7e6; font-size: 12px; }
+.gerente-recent-table tbody td:first-child { padding-left: 10px; }
+.gerente-recent-table tbody td strong { color: #0b3a5c; }
+.gerente-recent-table tbody td:last-child { width: 30px; color: #7d91a2; }
+.gerente-empty-note { margin: -12px 0 22px; color: #71879a; font-size: 12px; }
+@media (max-width: 1100px) {
+  .gerente-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gerente-metric-value { font-size: 25px; }
+  .gerente-chart-panel, .gerente-top-panel, .gerente-recent-panel { padding-right: 21px; padding-left: 21px; }
+}
+@media (max-width: 800px) {
+  .gerente-heading-row { align-items: flex-start; flex-direction: column; }
+  .gerente-export-button { min-height: 48px; }
+}
+@media (max-width: 560px) {
+  .gerente-content { padding-top: 30px; }
+  .gerente-metrics-grid { grid-template-columns: 1fr; gap: 11px; }
+  .gerente-metric-card { min-height: 130px; padding: 20px; }
+  .gerente-chart-panel, .gerente-top-panel, .gerente-recent-panel { padding: 21px 16px 15px; }
+  .gerente-chart { height: 240px; grid-template-columns: 27px minmax(0, 1fr); }
+  .gerente-recent-table th, .gerente-recent-table td { padding-right: 8px; padding-left: 8px; }
+}

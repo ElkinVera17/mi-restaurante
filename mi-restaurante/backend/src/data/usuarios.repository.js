@@ -4,6 +4,7 @@ const usuarios = [
   new Usuario('cliente@brisa.com', '123', 'cliente', 'Cliente Demo'),
   new Usuario('cocina@brisa.com', '123', 'cocina', 'Chef Principal'),
   new Usuario('mesero@brisa.com', '123', 'mesero', 'Mesero Demo'),
+  new Usuario('gerente@brisa.com', '123', 'gerente', 'Gerente'),
 ];
 
 function autenticar(correo, password) {

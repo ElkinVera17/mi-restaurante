@@ -4,6 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 import './styles.css'
 import './styles/mesero.css'
+import './styles/gerente.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(
