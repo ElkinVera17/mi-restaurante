@@ -5,11 +5,11 @@ import { solicitar } from '../../api/httpClient'
 import type { ErrorRespuesta } from '../../types'
 
 export type Rol = 'cliente' | 'gerente' | 'cocina' | 'mesero'
-export interface UsuarioSesion { nombre: string; rol: 'cliente' | 'cocina' | 'mesero'; correo: string }
+export interface UsuarioSesion { nombre: string; rol: Rol; correo: string }
 
 const roles: { id: Rol; nombre: string; icono: string; correo?: string; ruta: string }[] = [
   { id: 'cliente', nombre: 'Cliente', icono: 'bi-person', correo: 'cliente@brisa.com', ruta: '/cliente' },
-  { id: 'gerente', nombre: 'Gerente', icono: 'bi-grid', ruta: '/gerente' },
+  { id: 'gerente', nombre: 'Gerente', icono: 'bi-grid', correo: 'gerente@brisa.com', ruta: '/gerente' },
   { id: 'cocina', nombre: 'Cocinero', icono: 'bi-egg-fried', correo: 'cocina@brisa.com', ruta: '/cocina' },
   { id: 'mesero', nombre: 'Mesero', icono: 'bi-journal-text', correo: 'mesero@brisa.com', ruta: '/mesero' },
 ]

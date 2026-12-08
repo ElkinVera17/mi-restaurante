@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { avanzarPedido, obtenerPedidos } from '../../api/mesero'
 import type { EstadoPedido, Modalidad, Pedido } from '../../types'
+import EstadoPedidoBadge from '../../components/panel/EstadoPedidoBadge'
 
 const siguiente: Partial<Record<EstadoPedido, EstadoPedido>> = {
   Pendiente: 'En preparación',
@@ -70,7 +71,7 @@ export default function MeseroView() {
         {cargando ? <div className="mesero-state"><span className="spinner-border spinner-border-sm me-2"/>Cargando pedidos…</div> : <>
           {pedidoElegido ? <div className="mesero-highlight"><div><strong>{codigo(pedidoElegido)}</strong><p>{pedidoElegido.mesa ? `Mesa ${String(pedidoElegido.mesa).padStart(2, '0')}` : 'Para llevar'} · {pedidoElegido.items.map(item => item.nombre).join(' + ')}</p><small>Fase actual: {pedidoElegido.estado}</small></div>{siguiente[pedidoElegido.estado] && <button type="button" className="mesero-next-button" onClick={() => void cambiarFase(pedidoElegido)} disabled={actualizando}>Siguiente fase: {siguiente[pedidoElegido.estado]} <i className="bi bi-chevron-right"/></button>}</div> : <div className="mesero-empty-highlight">{filtrados.length === 0 ? 'No hay pedidos que coincidan con los filtros.' : 'Selecciona un pedido.'}</div>}
           <div className="table-responsive"><table className="table mesero-orders-table align-middle mb-0"><thead><tr><th>PEDIDO</th><th>HORA</th><th>MODALIDAD</th><th>TOTAL</th><th>ESTADO</th><th/></tr></thead><tbody>
-            {filtrados.map(pedido => <tr key={pedido.id} className={pedido.id === pedidoElegido?.id ? 'selected' : ''} onClick={() => setSeleccionado(pedido.id)} tabIndex={0} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') setSeleccionado(pedido.id) }}><td><strong>{codigo(pedido)}</strong></td><td>{new Date(pedido.fecha).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}</td><td>{pedido.mesa ? `Mesa ${String(pedido.mesa).padStart(2, '0')}` : 'Para llevar'}</td><td><strong>${pedido.total.toFixed(2)}</strong></td><td><span className={`mesero-status status-${pedido.estado === 'Pendiente' ? 'pending' : pedido.estado === 'En preparación' ? 'preparing' : pedido.estado === 'Listo' ? 'ready' : 'done'}`}>{pedido.estado}</span></td><td><i className="bi bi-chevron-right text-secondary"/></td></tr>)}
+            {filtrados.map(pedido => <tr key={pedido.id} className={pedido.id === pedidoElegido?.id ? 'selected' : ''} onClick={() => setSeleccionado(pedido.id)} tabIndex={0} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') setSeleccionado(pedido.id) }}><td><strong>{codigo(pedido)}</strong></td><td>{new Date(pedido.fecha).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}</td><td>{pedido.mesa ? `Mesa ${String(pedido.mesa).padStart(2, '0')}` : 'Para llevar'}</td><td><strong>${pedido.total.toFixed(2)}</strong></td><td><EstadoPedidoBadge estado={pedido.estado}/></td><td><i className="bi bi-chevron-right text-secondary"/></td></tr>)}
           </tbody></table></div>
         </>}
       </section>

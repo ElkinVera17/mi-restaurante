@@ -69,3 +69,15 @@ export interface ErrorRespuesta {
   estado: string
   mensaje: string
 }
+
+export interface IndicadoresDia { ventas: number; pedidos: number; activos: number; ticketPromedio: number }
+export interface IndicadoresGerenciales { hoy: IndicadoresDia; ayer: IndicadoresDia }
+export interface VentaDiaria { fecha: string; ventas: number }
+export interface PlatoMasVendido { id: number; nombre: string; imagen: string; unidades: number; ingresos: number }
+export interface ResumenGerencial {
+  estado: string
+  indicadores: IndicadoresGerenciales
+  ventasPorDia: VentaDiaria[]
+  masVendidos: PlatoMasVendido[]
+  pedidosRecientes: Pedido[]
+}
